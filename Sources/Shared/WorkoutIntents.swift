@@ -1,0 +1,79 @@
+import Foundation
+import AppIntents
+
+/// Buttons on the Lock Screen / Dynamic Island.
+///
+/// `LiveActivityIntent` runs in the *app's* process, not the widget's, so these can
+/// touch the real workout state. iOS launches the app in the background to perform
+/// them — the phone stays locked and nothing comes to the foreground.
+
+public struct LogSetIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Log set"
+    public static var description = IntentDescription("Mark the current set as done and start the rest timer.")
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.logCurrentSet()
+        return .result()
+    }
+}
+
+public struct NextExerciseIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Next exercise"
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.nextExercise()
+        return .result()
+    }
+}
+
+public struct PreviousExerciseIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Previous exercise"
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.previousExercise()
+        return .result()
+    }
+}
+
+public struct SkipRestIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Skip rest"
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.skipRest()
+        return .result()
+    }
+}
+
+public struct AddRestIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Add 30 seconds"
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.addRest(30)
+        return .result()
+    }
+}
+
+public struct UndoSetIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Undo last set"
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.undoLastSet()
+        return .result()
+    }
+}
+
+public struct FinishWorkoutIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Finish workout"
+    public init() {}
+
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.finish()
+        return .result()
+    }
+}
