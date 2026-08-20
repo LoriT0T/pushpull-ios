@@ -7,9 +7,17 @@ the Dynamic Island, with the phone locked and the app never opened.
 
 ## Status
 
-⚠️ **Not yet compiled.** This was written against the iOS 17 SDK but Xcode was not
-installed on the build machine, so it has been syntax-checked only. Expect to fix a
-handful of compile errors on first build.
+**Logic: verified.** The platform-independent half — the split, the advance logic,
+supersets, logging, undo, rotation, persistence — builds and runs on macOS and is
+covered by 93 checks:
+
+```bash
+swift run CoreChecks
+```
+
+**UI: not yet compiled.** `Sources/App` and `Sources/Widget` need the real iOS SDK,
+which requires Xcode. They are syntax-checked only. Expect to fix a handful of compile
+errors on the first real build.
 
 ## Requirements
 
@@ -50,21 +58,41 @@ The widget never reads app storage directly — it only renders `ContentState`. 
 deliberate: it avoids needing an App Group entitlement, which keeps free-provisioning
 builds working.
 
+## Supersets
+
+The four superset pairs alternate the way they do in the gym:
+
+```
+A1 → B1 → rest → A2 → B2 → rest → A3 → B3 → rest → next exercise
+```
+
+The first lift carries 0s rest and hands straight over; the partner carries the real
+rest interval and routes back for the next round. This matters more here than on the
+web — from the Lock Screen you are not looking at the screen, so the auto-advance has
+to be right.
+
 ## Layout
 
 ```
-project.yml                        XcodeGen spec — the project file is generated
+Package.swift                      macOS-only package so the core can be tested
+project.yml                        XcodeGen spec — the .xcodeproj is generated
 tools/gen-data.mjs                 generates the Swift split data from the web app
 Sources/Shared/                    compiled into BOTH app and widget
   GeneratedSplit.swift             generated — do not edit
   Model.swift                      Exercise / Slot / PlannedDay / sessions
-  WorkoutEngine.swift              state, persistence, Live Activity control
+  WorkoutCore.swift                all state + advance logic, Foundation only
+  WorkoutEngine.swift              observable wrapper: persistence + Live Activity
   WorkoutAttributes.swift          the app ↔ Lock Screen contract
   WorkoutIntents.swift             the Lock Screen buttons
 Sources/App/                       SwiftUI app: Today, Session, Split, Log
 Sources/Widget/                    Lock Screen + Dynamic Island UI
+Sources/CoreChecks/                the 93 checks (XCTest needs Xcode, this does not)
 Resources/Assets.xcassets          25 exercise images + app icon
 ```
+
+`WorkoutCore` deliberately has no ActivityKit, SwiftUI or Combine import. That is what
+lets the logic be tested without an iOS SDK — and it keeps `WorkoutEngine` down to
+persistence and the Live Activity mirror.
 
 ## Regenerating
 
@@ -82,6 +110,13 @@ After editing `project.yml` or adding files:
 ```bash
 xcodegen generate
 ```
+
+## Rotation
+
+Block 1 is the original split with no angle offsets, so it sits outside the cycle: the
+rotation has period 4 from block 2 onward and never reproduces block 1 exactly. Every
+consecutive block changes all 28 exercises while keeping sets, reps, RIR and rest
+identical.
 
 ## Scope
 

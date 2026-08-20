@@ -252,7 +252,7 @@ struct SetRow: View {
 
             Button {
                 if done {
-                    engine.undoLastSet()
+                    engine.untick(exerciseID: ex.exerciseID, set: setIndex)
                 } else {
                     engine.logCurrentSet(weight: Double(weight), reps: Int(reps), rir: Int(rir))
                 }

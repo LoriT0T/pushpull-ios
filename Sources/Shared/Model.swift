@@ -96,9 +96,14 @@ public struct LoggedSet: Codable, Hashable, Identifiable {
     public var reps: Int?
     public var rir: Int?
     public var done: Bool = false
+    /// When it was ticked — undo uses this to find the genuinely last set,
+    /// which is not the highest index once supersets interleave.
+    public var completedAt: Date?
 
-    public init(weight: Double? = nil, reps: Int? = nil, rir: Int? = nil, done: Bool = false) {
-        self.weight = weight; self.reps = reps; self.rir = rir; self.done = done
+    public init(weight: Double? = nil, reps: Int? = nil, rir: Int? = nil,
+                done: Bool = false, completedAt: Date? = nil) {
+        self.weight = weight; self.reps = reps; self.rir = rir
+        self.done = done; self.completedAt = completedAt
     }
 }
 
