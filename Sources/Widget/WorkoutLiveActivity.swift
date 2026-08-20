@@ -24,10 +24,19 @@ struct ExerciseThumb: View {
     let imageName: String?
     var size: CGFloat = 46
 
+    /// Live Activities refuse to start if an image asset is larger than the
+    /// presentation, and the extension has a tight memory budget — so prefer the
+    /// 180px thumbnail and only fall back to the full-size art.
+    private var asset: String? {
+        guard let imageName else { return nil }
+        if UIImage(named: imageName + "-thumb") != nil { return imageName + "-thumb" }
+        return UIImage(named: imageName) != nil ? imageName : nil
+    }
+
     var body: some View {
         Group {
-            if let imageName, UIImage(named: imageName) != nil {
-                Image(imageName)
+            if let asset {
+                Image(asset)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
             } else {
