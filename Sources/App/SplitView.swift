@@ -115,13 +115,13 @@ struct SplitView: View {
                 Label("Generate new split", systemImage: "arrow.triangle.2.circlepath")
                     .font(.system(size: 16, weight: .bold))
                     .frame(maxWidth: .infinity).padding(.vertical, 15)
-                    .background(b.isRotationDue ? Theme.push : Theme.card2,
+                    .background(b.isRotationDue() ? Theme.push : Theme.card2,
                                 in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     .foregroundStyle(.white)
             }
-            Text(b.isRotationDue
+            Text(b.isRotationDue()
                  ? "You have run this block for \(SplitData.blockWeeks) weeks. Rotating now gives every muscle a new angle."
-                 : "Rotate every \(SplitData.blockWeeks) weeks. \(SplitData.blockWeeks * 7 - b.daysLive) days left on this one.")
+                 : "Rotate every \(SplitData.blockWeeks) weeks. \(SplitData.blockWeeks * 7 - b.daysLive()) days left on this one.")
                 .font(.system(size: 12)).foregroundStyle(Theme.dimmer)
                 .multilineTextAlignment(.center)
         }

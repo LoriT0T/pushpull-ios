@@ -123,12 +123,12 @@ struct TodayView: View {
                 ZStack {
                     Circle().stroke(Theme.line, lineWidth: 6).frame(width: 70, height: 70)
                     Circle()
-                        .trim(from: 0, to: min(1, Double(b.daysLive) / Double(SplitData.blockWeeks * 7)))
-                        .stroke(b.isRotationDue ? Color.orange : Theme.push,
+                        .trim(from: 0, to: min(1, Double(b.daysLive()) / Double(SplitData.blockWeeks * 7)))
+                        .stroke(b.isRotationDue() ? Color.orange : Theme.push,
                                 style: StrokeStyle(lineWidth: 6, lineCap: .round))
                         .rotationEffect(.degrees(-90)).frame(width: 70, height: 70)
                     VStack(spacing: 0) {
-                        Text("\(b.daysLive)").font(.system(size: 20, weight: .heavy))
+                        Text("\(b.daysLive())").font(.system(size: 20, weight: .heavy))
                         Text("DAYS").font(.system(size: 9, weight: .heavy)).foregroundStyle(Theme.dimmer)
                     }
                 }
@@ -143,10 +143,10 @@ struct TodayView: View {
         }
     }
 
-    private func blockPhrase(_ b: WorkoutEngine.Block) -> String {
+    private func blockPhrase(_ b: WorkoutCore.Block) -> String {
         let total = SplitData.blockWeeks * 7
-        if b.daysLive == 0 { return "Live since today. Week 1 of \(SplitData.blockWeeks)." }
-        if b.isRotationDue { return "\(b.daysLive) days in — the block is done. Time to rotate." }
-        return "\(b.daysLive) days in. Week \(b.daysLive / 7 + 1) of \(SplitData.blockWeeks) · \(total - b.daysLive) days to rotation."
+        if b.daysLive() == 0 { return "Live since today. Week 1 of \(SplitData.blockWeeks)." }
+        if b.isRotationDue() { return "\(b.daysLive()) days in — the block is done. Time to rotate." }
+        return "\(b.daysLive()) days in. Week \(b.daysLive() / 7 + 1) of \(SplitData.blockWeeks) · \(total - b.daysLive()) days to rotation."
     }
 }
