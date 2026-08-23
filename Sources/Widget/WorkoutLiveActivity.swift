@@ -146,6 +146,7 @@ struct LockScreenView: View {
             if state.isResting, let end = state.restEndsAt {
                 restRow(end: end)
             } else {
+                numbersRow
                 actionRow
             }
         }
@@ -166,6 +167,41 @@ struct LockScreenView: View {
             PillButton(intent: AddRestIntent(), label: "+30s", tint: .white.opacity(0.13))
             PillButton(intent: SkipRestIntent(), label: "Skip", tint: tint)
         }
+    }
+
+    /* ── the numbers row ──
+       The lock screen has no keyboard, so this is the honest ceiling: steppers
+       seeded from what is already known — last time's weight, the target's top
+       rep — nudged in fixed steps, committed by the log button through the
+       same call as in-app. What shows here is exactly what gets stored. */
+    private var numbersRow: some View {
+        HStack(spacing: 8) {
+            stepperCluster(
+                down: AnyView(StepButton(intent: WeightDownIntent(), label: "−2.5")),
+                value: Self.weight(state.pendingWeight ?? state.lastWeight ?? 20) + " kg",
+                up: AnyView(StepButton(intent: WeightUpIntent(), label: "+2.5")),
+                changed: state.pendingWeight != nil)
+            stepperCluster(
+                down: AnyView(StepButton(intent: RepsDownIntent(), label: "−1")),
+                value: "\(state.pendingReps ?? state.targetReps.topRep) reps",
+                up: AnyView(StepButton(intent: RepsUpIntent(), label: "+1")),
+                changed: state.pendingReps != nil)
+        }
+    }
+
+    private func stepperCluster(down: AnyView, value: String, up: AnyView, changed: Bool) -> some View {
+        HStack(spacing: 0) {
+            down
+            Text(value)
+                .font(.system(size: 13, weight: .heavy))
+                .foregroundStyle(changed ? tint : .white)
+                .frame(maxWidth: .infinity)
+                .lineLimit(1).minimumScaleFactor(0.7)
+            up
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 2)
+        .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
     private var actionRow: some View {
@@ -207,6 +243,21 @@ struct LockScreenView: View {
 
     static func weight(_ w: Double) -> String {
         w == w.rounded() ? String(Int(w)) : String(format: "%.1f", w)
+    }
+}
+
+struct StepButton<I: AppIntent>: View {
+    let intent: I
+    let label: String
+    var body: some View {
+        Button(intent: intent) {
+            Text(label)
+                .font(.system(size: 11, weight: .heavy))
+                .foregroundStyle(.white.opacity(0.85))
+                .frame(width: 40, height: 30)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 

@@ -15,10 +15,12 @@
 		2E3C7772F8E64EDEECE55D00 /* DayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50941C2AC73795018F8E4D91 /* DayAttributes.swift */; };
 		33B2A73CD0006B41B8E0FADD /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE53D95E4C09DDDBDFB1D75 /* Model.swift */; };
 		34C20BAB02295C63164CC067 /* WorkoutCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E445F9259AD095067D686A /* WorkoutCore.swift */; };
+		34DE5820A76B5005864A1494 /* DayIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0022041ABC7E71696BF5665 /* DayIntents.swift */; };
 		472801F43D39C851A9511D9F /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A854F41CF73F98D1AB7484 /* WorkoutIntents.swift */; };
 		478F98D97DC3D818D967E60E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A67021A731CA28288B979CC /* Assets.xcassets */; };
 		5AA870D8AAB868EB9F4FDA17 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4298919A5CC3711F1138A1AB /* SessionView.swift */; };
 		693FBA7A617F6927E1554ECC /* DiwanTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838DF9A7A144A52A397114B6 /* DiwanTab.swift */; };
+		6B5C408E24E5393094FE7341 /* DayIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0022041ABC7E71696BF5665 /* DayIntents.swift */; };
 		7065027D4D21014FAEB770BB /* PushPullWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CFDCB604BF826D8C13243930 /* PushPullWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7119D7D03B6DA427574080A1 /* PushPullApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B943B62B8B76C2E7193BED7C /* PushPullApp.swift */; };
 		8AE935D442215F781A9F4511 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C058843BDA24119340EB765 /* SwiftUI.framework */; };
@@ -26,6 +28,8 @@
 		8BE8F9B91FBBF11411AF2C07 /* DayLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77295A18200E80FDAB7570DC /* DayLiveActivity.swift */; };
 		943A83EE5F1669BA0485E4C1 /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A854F41CF73F98D1AB7484 /* WorkoutIntents.swift */; };
 		96C49A163BF9C6970498A7CC /* DayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50941C2AC73795018F8E4D91 /* DayAttributes.swift */; };
+		9AC1A05E9E920658DE28E8AD /* DayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */; };
+		A434F96659869B78E9F8FFC7 /* DayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */; };
 		A5613715604C958E51912CF1 /* WorkoutAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */; };
 		A6CE8FFB8A07E345F1AA90BB /* WorkoutEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4CBDA1E3B93EDF186FD958 /* WorkoutEngine.swift */; };
 		A6EA059E4C98F50AF6BD7226 /* WorkoutCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E445F9259AD095067D686A /* WorkoutCore.swift */; };
@@ -80,6 +84,8 @@
 		8C058843BDA24119340EB765 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		8E007BAA7C65858B8322C3D1 /* PushPull.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PushPull.entitlements; sourceTree = "<group>"; };
 		9A67021A731CA28288B979CC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayCoordinator.swift; sourceTree = "<group>"; };
+		B0022041ABC7E71696BF5665 /* DayIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayIntents.swift; sourceTree = "<group>"; };
 		B943B62B8B76C2E7193BED7C /* PushPullApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPullApp.swift; sourceTree = "<group>"; };
 		CFDCB604BF826D8C13243930 /* PushPullWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PushPullWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4E445F9259AD095067D686A /* WorkoutCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCore.swift; sourceTree = "<group>"; };
@@ -177,6 +183,8 @@
 			isa = PBXGroup;
 			children = (
 				50941C2AC73795018F8E4D91 /* DayAttributes.swift */,
+				9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */,
+				B0022041ABC7E71696BF5665 /* DayIntents.swift */,
 				785952ED21ED86CBF2B54FD6 /* GeneratedSplit.swift */,
 				4FE53D95E4C09DDDBDFB1D75 /* Model.swift */,
 				5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */,
@@ -293,6 +301,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				2E3C7772F8E64EDEECE55D00 /* DayAttributes.swift in Sources */,
+				A434F96659869B78E9F8FFC7 /* DayCoordinator.swift in Sources */,
+				6B5C408E24E5393094FE7341 /* DayIntents.swift in Sources */,
 				693FBA7A617F6927E1554ECC /* DiwanTab.swift in Sources */,
 				B1C5175FFBCCA50F2C0F267D /* GeneratedSplit.swift in Sources */,
 				0EB085C7FF5C2E22B3088E9C /* Health.swift in Sources */,
@@ -314,6 +324,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				96C49A163BF9C6970498A7CC /* DayAttributes.swift in Sources */,
+				9AC1A05E9E920658DE28E8AD /* DayCoordinator.swift in Sources */,
+				34DE5820A76B5005864A1494 /* DayIntents.swift in Sources */,
 				8BE8F9B91FBBF11411AF2C07 /* DayLiveActivity.swift in Sources */,
 				E42BEB45B50F3D91EF9EA41E /* GeneratedSplit.swift in Sources */,
 				33B2A73CD0006B41B8E0FADD /* Model.swift in Sources */,

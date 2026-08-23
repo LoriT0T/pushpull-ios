@@ -77,3 +77,37 @@ public struct FinishWorkoutIntent: LiveActivityIntent {
         return .result()
     }
 }
+
+/* ── numbers from the lock screen ──
+   No keyboard exists there, so a stepper is the honest ceiling: ±2.5 kg,
+   ±1 rep, displayed live on the activity, committed by Log through the same
+   call the in-app buttons use. Full detail, nothing faked. */
+
+public struct WeightUpIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Weight up"
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.adjustWeight(2.5); return .result()
+    }
+}
+public struct WeightDownIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Weight down"
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.adjustWeight(-2.5); return .result()
+    }
+}
+public struct RepsUpIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "One more rep"
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.adjustReps(1); return .result()
+    }
+}
+public struct RepsDownIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "One less rep"
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.adjustReps(-1); return .result()
+    }
+}

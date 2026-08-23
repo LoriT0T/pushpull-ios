@@ -83,7 +83,36 @@ public final class WorkoutEngine: ObservableObject {
     }
 
     public func logCurrentSet(weight: Double? = nil, reps: Int? = nil, rir: Int? = nil) {
-        mutate { $0.logCurrentSet(weight: weight, reps: reps, rir: rir) }
+        /* The lock-screen steppers, if touched, are the numbers meant. */
+        let w = weight ?? pendingWeight
+        let r = reps ?? pendingReps
+        pendingWeight = nil; pendingReps = nil
+        mutate { $0.logCurrentSet(weight: w, reps: r, rir: rir) }
+    }
+
+    /* ── the lock-screen steppers ──
+       Transient by design: they exist between "I picked up a different weight"
+       and "logged", and never outlive the set. Seeded lazily from last time's
+       weight and the target's top rep, so the first tap already shows a
+       sensible number rather than zero. */
+    public private(set) var pendingWeight: Double?
+    public private(set) var pendingReps: Int?
+
+    public func adjustWeight(_ delta: Double) {
+        let base = pendingWeight
+            ?? core.currentExercise.flatMap { core.lastWeight(for: $0.exerciseID, set: core.setIndex) }
+            ?? 20
+        pendingWeight = max(0, base + delta)
+        updateActivity()
+        objectWillChange.send()
+    }
+    public func adjustReps(_ delta: Int) {
+        let base = pendingReps
+            ?? core.currentExercise.map { $0.sets[min(core.setIndex, $0.sets.count - 1)].reps.topRep }
+            ?? 8
+        pendingReps = max(0, base + delta)
+        updateActivity()
+        objectWillChange.send()
     }
 
     public func undoLastSet()      { mutate { $0.undoLastSet() } }
@@ -124,7 +153,9 @@ public final class WorkoutEngine: ObservableObject {
             supersetNext: ex.supersetInto.flatMap { SplitData.library[$0]?.name },
             doneSets: s.loggedCount,
             totalWorkoutSets: day.totalSets,
-            isFinished: s.loggedCount >= day.totalSets
+            isFinished: s.loggedCount >= day.totalSets,
+            pendingWeight: pendingWeight,
+            pendingReps: pendingReps
         )
     }
 

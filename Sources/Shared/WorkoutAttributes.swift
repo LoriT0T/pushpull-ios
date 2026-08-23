@@ -26,6 +26,15 @@ public struct WorkoutAttributes: ActivityAttributes {
         public var restDuration: Int
         public var supersetNext: String?       // straight into this lift, no rest
 
+        /* What the lock-screen steppers are holding. A lock screen has no
+           keyboard, so the honest ceiling for entering numbers is a stepper
+           seeded from what is already known — last time's weight, the target's
+           top rep — and nudged by fixed increments. Log commits exactly these,
+           through the same call the in-app buttons use: the stored set is
+           indistinguishable from one typed in the app. */
+        public var pendingWeight: Double?
+        public var pendingReps: Int?
+
         // progress
         public var doneSets: Int
         public var totalWorkoutSets: Int
@@ -36,7 +45,7 @@ public struct WorkoutAttributes: ActivityAttributes {
                     targetReps: String, targetRIR: Int, perSide: Bool,
                     lastWeight: Double?, restEndsAt: Date?, restDuration: Int,
                     supersetNext: String?, doneSets: Int, totalWorkoutSets: Int,
-                    isFinished: Bool) {
+                    isFinished: Bool, pendingWeight: Double? = nil, pendingReps: Int? = nil) {
             self.exerciseName = exerciseName; self.imageName = imageName
             self.exerciseIndex = exerciseIndex; self.totalExercises = totalExercises
             self.setIndex = setIndex; self.totalSets = totalSets
@@ -45,6 +54,7 @@ public struct WorkoutAttributes: ActivityAttributes {
             self.restEndsAt = restEndsAt; self.restDuration = restDuration
             self.supersetNext = supersetNext; self.doneSets = doneSets
             self.totalWorkoutSets = totalWorkoutSets; self.isFinished = isFinished
+            self.pendingWeight = pendingWeight; self.pendingReps = pendingReps
         }
 
         public var isResting: Bool {
