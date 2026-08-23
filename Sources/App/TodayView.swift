@@ -13,6 +13,7 @@ struct TodayView: View {
             ScrollView {
                 VStack(spacing: 22) {
                     hero
+                    HealthCard()
                     weekStrip
                     blockCard
                 }
