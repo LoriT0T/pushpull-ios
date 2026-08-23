@@ -350,6 +350,7 @@ struct PushPullWidgetBundle: WidgetBundle {
     var body: some Widget {
         if #available(iOS 17.0, *) {
             WorkoutLiveActivity()
+            DayLiveActivity()
         }
     }
 }

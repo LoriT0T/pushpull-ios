@@ -18,9 +18,15 @@ struct RootView: View {
     @EnvironmentObject var engine: WorkoutEngine
 
     var body: some View {
+        /* Dīwān first: the register over all six apps is the front door, exactly
+           as it is on the web. The native trainer keeps its tabs because per-set
+           logging with a wall-clock rest timer and a workout Live Activity is
+           the one thing genuinely better done natively. */
         TabView {
+            DiwanTab()
+                .tabItem { Label("Dīwān", systemImage: "square.grid.2x2.fill") }
             TodayView()
-                .tabItem { Label("Today", systemImage: "house.fill") }
+                .tabItem { Label("Train", systemImage: "figure.strengthtraining.traditional") }
             SplitView()
                 .tabItem { Label("Split", systemImage: "list.bullet.rectangle.fill") }
             HistoryView()

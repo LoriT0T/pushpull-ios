@@ -12,16 +12,20 @@
 		0EB085C7FF5C2E22B3088E9C /* Health.swift in Sources */ = {isa = PBXBuildFile; fileRef = 135719E5ABF6D6A3DEE6388E /* Health.swift */; };
 		1082FE5DDE828A2F6EDDEE65 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A67021A731CA28288B979CC /* Assets.xcassets */; };
 		13C8F4A3D52228B92F533B07 /* WorkoutLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C72ED8F38872D5D69E3F73F /* WorkoutLiveActivity.swift */; };
+		2E3C7772F8E64EDEECE55D00 /* DayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50941C2AC73795018F8E4D91 /* DayAttributes.swift */; };
 		33B2A73CD0006B41B8E0FADD /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE53D95E4C09DDDBDFB1D75 /* Model.swift */; };
 		34C20BAB02295C63164CC067 /* WorkoutCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E445F9259AD095067D686A /* WorkoutCore.swift */; };
 		472801F43D39C851A9511D9F /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A854F41CF73F98D1AB7484 /* WorkoutIntents.swift */; };
 		478F98D97DC3D818D967E60E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A67021A731CA28288B979CC /* Assets.xcassets */; };
 		5AA870D8AAB868EB9F4FDA17 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4298919A5CC3711F1138A1AB /* SessionView.swift */; };
+		693FBA7A617F6927E1554ECC /* DiwanTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838DF9A7A144A52A397114B6 /* DiwanTab.swift */; };
 		7065027D4D21014FAEB770BB /* PushPullWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CFDCB604BF826D8C13243930 /* PushPullWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7119D7D03B6DA427574080A1 /* PushPullApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B943B62B8B76C2E7193BED7C /* PushPullApp.swift */; };
 		8AE935D442215F781A9F4511 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C058843BDA24119340EB765 /* SwiftUI.framework */; };
 		8BD83968D0C72B86F682EEDF /* WorkoutAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */; };
+		8BE8F9B91FBBF11411AF2C07 /* DayLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77295A18200E80FDAB7570DC /* DayLiveActivity.swift */; };
 		943A83EE5F1669BA0485E4C1 /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A854F41CF73F98D1AB7484 /* WorkoutIntents.swift */; };
+		96C49A163BF9C6970498A7CC /* DayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50941C2AC73795018F8E4D91 /* DayAttributes.swift */; };
 		A5613715604C958E51912CF1 /* WorkoutAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */; };
 		A6CE8FFB8A07E345F1AA90BB /* WorkoutEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A4CBDA1E3B93EDF186FD958 /* WorkoutEngine.swift */; };
 		A6EA059E4C98F50AF6BD7226 /* WorkoutCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E445F9259AD095067D686A /* WorkoutCore.swift */; };
@@ -65,11 +69,14 @@
 		4298919A5CC3711F1138A1AB /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		4A4CBDA1E3B93EDF186FD958 /* WorkoutEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutEngine.swift; sourceTree = "<group>"; };
 		4FE53D95E4C09DDDBDFB1D75 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		50941C2AC73795018F8E4D91 /* DayAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayAttributes.swift; sourceTree = "<group>"; };
 		5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutAttributes.swift; sourceTree = "<group>"; };
 		643326E1032D95CB41B29C4C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		6C72ED8F38872D5D69E3F73F /* WorkoutLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivity.swift; sourceTree = "<group>"; };
+		77295A18200E80FDAB7570DC /* DayLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayLiveActivity.swift; sourceTree = "<group>"; };
 		77A854F41CF73F98D1AB7484 /* WorkoutIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutIntents.swift; sourceTree = "<group>"; };
 		785952ED21ED86CBF2B54FD6 /* GeneratedSplit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedSplit.swift; sourceTree = "<group>"; };
+		838DF9A7A144A52A397114B6 /* DiwanTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiwanTab.swift; sourceTree = "<group>"; };
 		8C058843BDA24119340EB765 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		8E007BAA7C65858B8322C3D1 /* PushPull.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PushPull.entitlements; sourceTree = "<group>"; };
 		9A67021A731CA28288B979CC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -97,6 +104,7 @@
 		023F197FAA1B854E9A8DD0D4 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				838DF9A7A144A52A397114B6 /* DiwanTab.swift */,
 				135719E5ABF6D6A3DEE6388E /* Health.swift */,
 				DF47C382E86C0220589F491A /* HealthCard.swift */,
 				643326E1032D95CB41B29C4C /* Info.plist */,
@@ -148,6 +156,7 @@
 		D2E789B43B48039FF186C3C6 /* Widget */ = {
 			isa = PBXGroup;
 			children = (
+				77295A18200E80FDAB7570DC /* DayLiveActivity.swift */,
 				4214DAFC7A5A343D7823D35C /* Info.plist */,
 				6C72ED8F38872D5D69E3F73F /* WorkoutLiveActivity.swift */,
 			);
@@ -167,6 +176,7 @@
 		F14747E11BAF5BDB1CB54721 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				50941C2AC73795018F8E4D91 /* DayAttributes.swift */,
 				785952ED21ED86CBF2B54FD6 /* GeneratedSplit.swift */,
 				4FE53D95E4C09DDDBDFB1D75 /* Model.swift */,
 				5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */,
@@ -229,9 +239,11 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					6B889FBA3FF7077066F364C4 = {
+						DevelopmentTeam = UDJY8SYRZ7;
 						ProvisioningStyle = Automatic;
 					};
 					FD8EC8A0501CCE41317C5498 = {
+						DevelopmentTeam = UDJY8SYRZ7;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -280,6 +292,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2E3C7772F8E64EDEECE55D00 /* DayAttributes.swift in Sources */,
+				693FBA7A617F6927E1554ECC /* DiwanTab.swift in Sources */,
 				B1C5175FFBCCA50F2C0F267D /* GeneratedSplit.swift in Sources */,
 				0EB085C7FF5C2E22B3088E9C /* Health.swift in Sources */,
 				0E268DA33B63B9E91949D0D7 /* HealthCard.swift in Sources */,
@@ -299,6 +313,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				96C49A163BF9C6970498A7CC /* DayAttributes.swift in Sources */,
+				8BE8F9B91FBBF11411AF2C07 /* DayLiveActivity.swift in Sources */,
 				E42BEB45B50F3D91EF9EA41E /* GeneratedSplit.swift in Sources */,
 				33B2A73CD0006B41B8E0FADD /* Model.swift in Sources */,
 				8BD83968D0C72B86F682EEDF /* WorkoutAttributes.swift in Sources */,
@@ -429,6 +445,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = UDJY8SYRZ7;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -491,6 +508,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = UDJY8SYRZ7;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
