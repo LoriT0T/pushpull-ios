@@ -24,7 +24,11 @@ private struct WebHost: UIViewRepresentable {
         return web
     }
     func updateUIView(_ web: WKWebView, context: Context) {
-        WebShell.shared.route(route)
+        /* SwiftUI re-renders constantly; only an actual tab CHANGE is a
+           navigation request. Routing on every update was yanking the webview
+           home the moment a mounted app opened — the user tapped Compound and
+           landed straight back on Dīwān. */
+        if WebShell.shared.lastRequested != route { WebShell.shared.route(route) }
     }
 }
 
@@ -37,6 +41,9 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     let web: WKWebView
     private var loaded = false
     private var wantedRoute = "#/"
+    /// The last route a tab actually asked for — the diff that separates a
+    /// tab change from SwiftUI's routine re-renders.
+    private(set) var lastRequested = "#/"
     /// A notification tap's destination, applied once the page can take it.
     var pendingDeepLink: String?
 
@@ -50,6 +57,10 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         web = WKWebView(frame: .zero, configuration: cfg)
         web.isOpaque = false
         web.backgroundColor = .clear
+        /* Mounted apps are full navigations in the shell (iOS cannot scroll an
+           iframe), so the way back must be a native one: the edge-swipe every
+           iOS user already has in their thumb. */
+        web.allowsBackForwardNavigationGestures = true
         super.init()
         cfg.userContentController.add(self, name: "diwan")
         web.navigationDelegate = self
@@ -61,14 +72,29 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     }
 
     func route(_ hash: String) {
+        lastRequested = hash
         wantedRoute = hash
         guard loaded else { return }
-        web.evaluateJavaScript("location.hash = '\(hash)';", completionHandler: nil)
+        /* A tab tap means "Dīwān, this view." If the shell is currently parked
+           on a mounted sibling app — a full navigation, not an iframe — setting
+           a hash there would route the wrong app, so come home first. */
+        if web.url?.absoluteString.hasPrefix(Self.base) == true {
+            web.evaluateJavaScript("location.hash = '\(hash)';", completionHandler: nil)
+        } else {
+            web.load(URLRequest(url: URL(string: Self.base + hash)!))
+        }
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         loaded = true
-        route(wantedRoute)
+        /* Apply the pending tab ONLY when the page that just finished is Dīwān.
+           Calling route() unconditionally here was the bug that made mounted
+           apps impossible to open: the gate navigated to Compound, Compound
+           finished loading, and this handler promptly loaded Dīwān back over
+           it. A mounted sibling finishing is not a request to go home. */
+        if web.url?.absoluteString.hasPrefix(Self.base) == true {
+            web.evaluateJavaScript("location.hash = '\(wantedRoute)';", completionHandler: nil)
+        }
         deliverAll()
     }
 
