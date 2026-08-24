@@ -226,6 +226,19 @@ final class WebShell: NSObject, ObservableObject, WKScriptMessageHandler,
                                completionHandler: nil)
     }
 
+    /* The ecosystem's own pages may capture the mic — Charisma Gym's call is
+       the one feature in six apps that needs a device. Granting here skips
+       WebKit's per-origin sheet; the SYSTEM microphone prompt still appears
+       exactly once, which is the consent that matters. Any other origin gets
+       the default treatment. */
+    func webView(_ webView: WKWebView,
+                 requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo,
+                 type: WKMediaCaptureType,
+                 decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(origin.host == "lorit0t.github.io" ? .grant : .prompt)
+    }
+
     /* A link that leaves the ecosystem belongs in Safari — the shell frames
        the six apps, not the whole internet. target=_blank would otherwise be
        silently dead: WKWebView has no tabs to open one in. */
