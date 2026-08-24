@@ -37,7 +37,14 @@ struct SessionView: View {
             }
             .safeAreaInset(edge: .bottom) { restBar }
         }
-        .onAppear { if engine.session?.dayID != day.id { engine.start(day: day) } }
+        .onAppear {
+            if engine.session?.dayID != day.id { engine.start(day: day) }
+            /* An app relaunch mid-session used to leave the lock screen bare:
+               the activity only ever started with the session, and a continued
+               session never re-asked. If the session is live and no card
+               exists, revive it. */
+            else if !engine.isActivityRunning { engine.startActivity() }
+        }
         .onReceive(tick) { now = $0 }
     }
 

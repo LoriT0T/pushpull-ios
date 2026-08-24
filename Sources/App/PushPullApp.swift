@@ -34,6 +34,7 @@ struct RootView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            if let d = Provisioning.daysLeft { ExpiryBanner(days: d) }
             ZStack {
                 DiwanTab(route: Self.webTabs.first { $0.id == tab }?.hash ?? "#/")
                     .opacity(tab == "train" ? 0 : 1)

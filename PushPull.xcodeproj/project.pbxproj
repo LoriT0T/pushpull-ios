@@ -27,6 +27,7 @@
 		8BD83968D0C72B86F682EEDF /* WorkoutAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5846D920B54D76F8B41F6C65 /* WorkoutAttributes.swift */; };
 		8BE8F9B91FBBF11411AF2C07 /* DayLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77295A18200E80FDAB7570DC /* DayLiveActivity.swift */; };
 		943A83EE5F1669BA0485E4C1 /* WorkoutIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A854F41CF73F98D1AB7484 /* WorkoutIntents.swift */; };
+		95C100B9D55201CB97CA686D /* Expiry.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9CDE4B66826B4FA63F6F7F /* Expiry.swift */; };
 		96C49A163BF9C6970498A7CC /* DayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50941C2AC73795018F8E4D91 /* DayAttributes.swift */; };
 		9AC1A05E9E920658DE28E8AD /* DayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */; };
 		A434F96659869B78E9F8FFC7 /* DayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */; };
@@ -87,6 +88,7 @@
 		9E83667D39B3BD205AEB1126 /* DayCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayCoordinator.swift; sourceTree = "<group>"; };
 		B0022041ABC7E71696BF5665 /* DayIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayIntents.swift; sourceTree = "<group>"; };
 		B943B62B8B76C2E7193BED7C /* PushPullApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPullApp.swift; sourceTree = "<group>"; };
+		BD9CDE4B66826B4FA63F6F7F /* Expiry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Expiry.swift; sourceTree = "<group>"; };
 		CFDCB604BF826D8C13243930 /* PushPullWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PushPullWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4E445F9259AD095067D686A /* WorkoutCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCore.swift; sourceTree = "<group>"; };
 		D6CD48E13A7D08978F4852E2 /* SplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitView.swift; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				838DF9A7A144A52A397114B6 /* DiwanTab.swift */,
+				BD9CDE4B66826B4FA63F6F7F /* Expiry.swift */,
 				135719E5ABF6D6A3DEE6388E /* Health.swift */,
 				DF47C382E86C0220589F491A /* HealthCard.swift */,
 				643326E1032D95CB41B29C4C /* Info.plist */,
@@ -304,6 +307,7 @@
 				A434F96659869B78E9F8FFC7 /* DayCoordinator.swift in Sources */,
 				6B5C408E24E5393094FE7341 /* DayIntents.swift in Sources */,
 				693FBA7A617F6927E1554ECC /* DiwanTab.swift in Sources */,
+				95C100B9D55201CB97CA686D /* Expiry.swift in Sources */,
 				B1C5175FFBCCA50F2C0F267D /* GeneratedSplit.swift in Sources */,
 				0EB085C7FF5C2E22B3088E9C /* Health.swift in Sources */,
 				0E268DA33B63B9E91949D0D7 /* HealthCard.swift in Sources */,

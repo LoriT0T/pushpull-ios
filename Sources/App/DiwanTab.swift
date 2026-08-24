@@ -10,9 +10,45 @@ import UserNotifications
 /// (html.native in the web CSS) — the tab bar under your thumb is native.
 struct DiwanTab: View {
     let route: String
+    @ObservedObject private var shell = WebShell.shared
+
     var body: some View {
-        WebHost(route: route)
-            .background(Color(red: 0.04, green: 0.045, blue: 0.055).ignoresSafeArea())
+        ZStack {
+            WebHost(route: route)
+            if shell.phase != .ready { boot }
+        }
+        .background(Color(red: 0.04, green: 0.045, blue: 0.055).ignoresSafeArea())
+    }
+
+    /* The first paint belongs to the app, not to a white webview. And a phone
+       with no signal deserves a sentence and a button, not a blank rectangle. */
+    private var boot: some View {
+        VStack(spacing: 18) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                    .fill(Color(red: 0.95, green: 0.91, blue: 0.85))
+                    .frame(width: 34, height: 34).rotationEffect(.degrees(45))
+                RoundedRectangle(cornerRadius: 3, style: .continuous)
+                    .fill(Color(red: 0.07, green: 0.086, blue: 0.12))
+                    .frame(width: 17, height: 17).rotationEffect(.degrees(45))
+            }
+            Text("Dīwān").font(.system(size: 26, weight: .heavy))
+            if shell.phase == .failed {
+                Text("Could not reach the register.\nThe Train tab works without it.")
+                    .font(.system(size: 13)).foregroundStyle(Theme.dim)
+                    .multilineTextAlignment(.center)
+                Button("Try again") { shell.reload() }
+                    .font(.system(size: 15, weight: .bold))
+                    .padding(.horizontal, 22).padding(.vertical, 10)
+                    .background(Theme.card2, in: Capsule())
+                    .foregroundStyle(.white)
+            } else {
+                ProgressView().tint(Theme.dim)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(red: 0.04, green: 0.045, blue: 0.055))
+        .animation(.easeOut(duration: 0.25), value: shell.phase)
     }
 }
 
@@ -34,9 +70,13 @@ private struct WebHost: UIViewRepresentable {
 
 /// The single web view and everything that talks through it.
 @MainActor
-final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
+final class WebShell: NSObject, ObservableObject, WKScriptMessageHandler,
+                      WKNavigationDelegate, WKUIDelegate {
     static let shared = WebShell()
     static let base = "https://lorit0t.github.io/diwan/"
+
+    enum Phase { case loading, ready, failed }
+    @Published var phase: Phase = .loading
 
     let web: WKWebView
     private var loaded = false
@@ -46,6 +86,10 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     private(set) var lastRequested = "#/"
     /// A notification tap's destination, applied once the page can take it.
     var pendingDeepLink: String?
+    /// The calendar day the page last loaded on. A register left open
+    /// overnight is describing yesterday; foregrounding on a new day reloads.
+    private var loadedOn = DateKey.string()
+    private let haptic = UIImpactFeedbackGenerator(style: .medium)
 
     override private init() {
         let cfg = WKWebViewConfiguration()
@@ -64,11 +108,50 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         super.init()
         cfg.userContentController.add(self, name: "diwan")
         web.navigationDelegate = self
+        web.uiDelegate = self
+
+        /* Pull-to-refresh — the gesture every iOS thumb already knows. */
+        let refresh = UIRefreshControl()
+        refresh.addAction(UIAction { [weak self] _ in
+            self?.reload()
+            refresh.endRefreshing()
+        }, for: .valueChanged)
+        web.scrollView.refreshControl = refresh
+
         web.load(URLRequest(url: URL(string: Self.base + "#/")!))
 
         NotificationCenter.default.addObserver(
             forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main
-        ) { _ in Task { @MainActor in WebShell.shared.deliverAll() } }
+        ) { _ in Task { @MainActor in WebShell.shared.wake() } }
+        /* The session just ended — ask the page for a fresh queue so the Day
+           card returns to the lock screen without waiting for a foreground. */
+        NotificationCenter.default.addObserver(
+            forName: .init("pp.workout.ended"), object: nil, queue: .main
+        ) { _ in Task { @MainActor in
+            WebShell.shared.web.evaluateJavaScript(
+                "window.__DIWAN_Q && window.webkit?.messageHandlers?.diwan && (async()=>{const NB=await import('./js/native.js');NB.publish(window.__DIWAN_Q);})();",
+                completionHandler: nil)
+        } }
+    }
+
+    /// Coming back to the foreground. Two staleness rules, both about honesty:
+    /// a new calendar day means the whole register is describing yesterday, so
+    /// reload; otherwise just deliver what is owed. The reload also picks up
+    /// deploys, so the app stays current without ever being asked.
+    func wake() {
+        if DateKey.string() != loadedOn {
+            reload()
+        } else {
+            deliverAll()
+        }
+    }
+
+    func reload() {
+        phase = .loading
+        loaded = false
+        /* revalidate rather than trust a 10-minute-old cache */
+        web.load(URLRequest(url: URL(string: Self.base + lastRequested)!,
+                            cachePolicy: .reloadRevalidatingCacheData))
     }
 
     func route(_ hash: String) {
@@ -85,8 +168,17 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         }
     }
 
+    func webView(_ webView: WKWebView,
+                 didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        if web.url == nil || web.url?.absoluteString.hasPrefix(Self.base) == true {
+            phase = .failed
+        }
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         loaded = true
+        phase = .ready
+        loadedOn = DateKey.string()
         /* Apply the pending tab ONLY when the page that just finished is Dīwān.
            Calling route() unconditionally here was the bug that made mounted
            apps impossible to open: the gate navigated to Compound, Compound
@@ -134,6 +226,27 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
                                completionHandler: nil)
     }
 
+    /* A link that leaves the ecosystem belongs in Safari — the shell frames
+       the six apps, not the whole internet. target=_blank would otherwise be
+       silently dead: WKWebView has no tabs to open one in. */
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction,
+                 windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url { UIApplication.shared.open(url) }
+        return nil
+    }
+
+    func webView(_ webView: WKWebView,
+                 decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard navigationAction.targetFrame?.isMainFrame != false,
+              let url = navigationAction.request.url,
+              let host = url.host,
+              url.scheme?.hasPrefix("http") == true,
+              host != "lorit0t.github.io" else { return .allow }
+        await UIApplication.shared.open(url)
+        return .cancel
+    }
+
     // ── page → shell ──
     func userContentController(_ ucc: WKUserContentController,
                                didReceive message: WKScriptMessage) {
@@ -160,6 +273,10 @@ final class WebShell: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
                 total: body["total"] as? Int ?? rows.count)
         case "ack":
             TickQueue.ack((body["keys"] as? [String]) ?? [])
+        case "haptic":
+            /* A tick that lands should be FELT — the physical half of the
+               green box filling in. */
+            haptic.impactOccurred()
         default: break
         }
     }

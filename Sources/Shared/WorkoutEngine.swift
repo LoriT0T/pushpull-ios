@@ -78,6 +78,7 @@ public final class WorkoutEngine: ObservableObject {
     }
 
     public func finish() {
+        defer { NotificationCenter.default.post(name: .init("pp.workout.ended"), object: nil) }
         mutate { $0.finish() }
         endActivity()
     }

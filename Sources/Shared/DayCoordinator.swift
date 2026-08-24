@@ -76,6 +76,15 @@ public final class DayCoordinator {
 
     private func updateActivity(date: String, state: DayAttributes.ContentState) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        /* While a workout is live, the workout owns the lock screen. Two cards
+           from one app stack, and iOS fronts whichever updated last — which
+           buried the rest timer under the day's schedule mid-set. The day
+           yields for the hour and comes back with the next queue publish. */
+        if !Activity<WorkoutAttributes>.activities.isEmpty {
+            Task { for a in Activity<DayAttributes>.activities {
+                await a.end(nil, dismissalPolicy: .immediate) } }
+            return
+        }
         Task {
             for a in Activity<DayAttributes>.activities where a.attributes.date != date {
                 await a.end(nil, dismissalPolicy: .immediate)
