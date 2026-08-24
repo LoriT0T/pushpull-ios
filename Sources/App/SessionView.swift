@@ -198,6 +198,22 @@ struct ExerciseCard: View {
                         Text("\(ex.rest)s rest between sets\(ex.perSide ? " · reps are per side" : "")")
                             .font(.system(size: 12)).foregroundStyle(Theme.dimmer)
                     }
+                    /* The honest out, where the fatigue actually happens. Marks
+                       the current set let-go — never done — and moves on with
+                       no rest timer: rest is for a muscle that just worked. */
+                    if isCurrent {
+                        Button {
+                            engine.skipCurrentSet()
+                        } label: {
+                            Label("Too fatigued — skip set \(engine.setIndex + 1)",
+                                  systemImage: "arrow.forward.to.line")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Theme.dim)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 9)
+                                .background(Theme.card2, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        }
+                    }
                 }
                 .padding([.horizontal, .bottom], 14)
             }

@@ -96,6 +96,10 @@ public struct LoggedSet: Codable, Hashable, Identifiable {
     public var reps: Int?
     public var rir: Int?
     public var done: Bool = false
+    /// Deliberately not done — the muscle was gone, the set was let go. Kept
+    /// distinct from "never touched" so the session reads honestly afterwards.
+    /// Optional so sessions logged before this field existed still decode.
+    public var skipped: Bool?
     /// When it was ticked — undo uses this to find the genuinely last set,
     /// which is not the highest index once supersets interleave.
     public var completedAt: Date?

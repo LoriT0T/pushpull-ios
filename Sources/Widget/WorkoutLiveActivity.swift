@@ -233,8 +233,8 @@ struct LockScreenView: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                IconButton(intent: PreviousExerciseIntent(), system: "chevron.backward",
-                           enabled: state.exerciseIndex > 0)
+                IconButton(intent: SkipSetIntent(), system: "arrow.forward.to.line",
+                           enabled: true)
                 IconButton(intent: NextExerciseIntent(), system: "chevron.forward",
                            enabled: state.exerciseIndex + 1 < state.totalExercises)
             }

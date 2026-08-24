@@ -111,3 +111,16 @@ public struct RepsDownIntent: LiveActivityIntent {
         await WorkoutEngine.shared.adjustReps(-1); return .result()
     }
 }
+
+/// The honest out. Fatigue is information, not failure — the set is marked
+/// let-go (never faked as done), the cursor moves on, and no rest timer runs,
+/// because rest is for a muscle that just worked.
+public struct SkipSetIntent: LiveActivityIntent {
+    public static var title: LocalizedStringResource = "Skip set"
+    public static var description = IntentDescription("Let this set go and move on. It is recorded as skipped, never as done.")
+    public init() {}
+    public func perform() async throws -> some IntentResult {
+        await WorkoutEngine.shared.skipCurrentSet()
+        return .result()
+    }
+}

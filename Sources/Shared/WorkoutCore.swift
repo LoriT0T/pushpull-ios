@@ -129,6 +129,25 @@ public struct WorkoutCore: Codable, Equatable {
         return true
     }
 
+    /// Let the current set go — too fatigued, nothing to log — and move on
+    /// WITHOUT the rest timer: rest is for a muscle that just worked.
+    public mutating func skipCurrentSet(now: Date = Date()) -> Bool {
+        guard let day, let ex = currentExercise,
+              let id = activeSessionID, var s = sessions[id],
+              var rows = s.sets[ex.exerciseID], rows.indices.contains(setIndex)
+        else { return false }
+        var row = rows[setIndex]
+        row.done = false
+        row.skipped = true
+        row.completedAt = now
+        rows[setIndex] = row
+        s.sets[ex.exerciseID] = rows
+        sessions[id] = s
+        advance(day: day, from: exerciseIndex, set: setIndex, now: now)
+        restEndsAt = nil
+        return true
+    }
+
     mutating func recordWeight(_ w: Double, for exerciseID: String, set: Int) {
         var arr = lastWeights[exerciseID] ?? []
         while arr.count <= set { arr.append(w) }

@@ -116,6 +116,10 @@ public final class WorkoutEngine: ObservableObject {
         objectWillChange.send()
     }
 
+    public func skipCurrentSet() {
+        pendingWeight = nil; pendingReps = nil
+        mutate { _ = $0.skipCurrentSet() }
+    }
     public func undoLastSet()      { mutate { $0.undoLastSet() } }
     public func untick(exerciseID: String, set: Int) {
         mutate { $0.untick(exerciseID: exerciseID, set: set) }
