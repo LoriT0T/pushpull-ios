@@ -279,11 +279,20 @@ final class WebShell: NSObject, ObservableObject, WKScriptMessageHandler,
                      tickable: i["tickable"] as? Bool ?? false,
                      hash: i["hash"] as? String)
             }
+            let moments = ((body["moments"] as? [[String: Any]]) ?? []).compactMap { m -> Moment? in
+                guard let id = m["id"] as? String,
+                      let title = m["title"] as? String,
+                      let atS = m["at"] as? String,
+                      let at = iso.date(from: atS) ?? isoPlain.date(from: atS) else { return nil }
+                return Moment(id: id, title: title, body: m["body"] as? String ?? "",
+                              at: at, url: m["url"] as? String)
+            }
             DayCoordinator.shared.take(
                 date: body["date"] as? String ?? "",
                 rows: rows,
                 doneN: body["done"] as? Int ?? 0,
-                total: body["total"] as? Int ?? rows.count)
+                total: body["total"] as? Int ?? rows.count,
+                moments: moments)
         case "ack":
             TickQueue.ack((body["keys"] as? [String]) ?? [])
         case "haptic":

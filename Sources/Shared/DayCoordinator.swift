@@ -2,6 +2,16 @@ import Foundation
 import ActivityKit
 import UserNotifications
 
+/// A notification that IS the goal, not a reminder of one: a dhikr, a line
+/// from his own track, a claim, a word, a training truth, a place.
+public struct Moment {
+    public let id: String; public let title: String; public let body: String
+    public let at: Date; public let url: String?
+    public init(id: String, title: String, body: String, at: Date, url: String?) {
+        self.id = id; self.title = title; self.body = body; self.at = at; self.url = url
+    }
+}
+
 public struct QRow {
     public let key: String; public let label: String; public let ico: String
     public let app: String; public let at: Date?; public let done: Bool
@@ -20,6 +30,7 @@ public final class DayCoordinator {
     /// next. Empty when an intent cold-launches the app in the background —
     /// then the tick falls back to promoting `after` from the activity state.
     private var rows: [QRow] = []
+    private var moments: [Moment] = []
 
     public static let appNames = [
         "compound": "Compound", "jamal": "Jamāl", "anbiq": "Anbīq",
@@ -27,8 +38,10 @@ public final class DayCoordinator {
     static func appName(_ id: String) -> String { appNames[id] ?? id }
 
     // ── the snapshot arriving from the page ──
-    public func take(date: String, rows: [QRow], doneN: Int, total: Int) {
+    public func take(date: String, rows: [QRow], doneN: Int, total: Int,
+                     moments: [Moment] = []) {
         self.rows = rows
+        self.moments = moments
         let state = buildState(doneN: doneN, total: total)
         updateActivity(date: date, state: state)
         scheduleNotifications()
@@ -116,9 +129,24 @@ public final class DayCoordinator {
         }
         let now = Date()
         let due = rows.filter { !$0.done && $0.at != nil && $0.at! > now }.prefix(30)
+        let dueMoments = moments.filter { $0.at > now }.prefix(6)
         center.getPendingNotificationRequests { pending in
             let ours = pending.map(\.identifier).filter { $0.hasPrefix("diwan.") }
             center.removePendingNotificationRequests(withIdentifiers: ours)
+            /* The moments: content, not chores. No action button — the payload
+               IS the payoff; tapping just opens the thing it came from. */
+            for m in dueMoments {
+                let c = UNMutableNotificationContent()
+                c.title = m.title
+                c.body = m.body
+                c.sound = nil
+                c.userInfo = ["key": "", "hash": m.url ?? ""]
+                let comps = Calendar.current.dateComponents(
+                    [.year, .month, .day, .hour, .minute], from: m.at)
+                center.add(UNNotificationRequest(
+                    identifier: "diwan.\(m.id)", content: c,
+                    trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
+            }
             for r in due {
                 let c = UNMutableNotificationContent()
                 c.title = "\(r.ico) \(r.label)"

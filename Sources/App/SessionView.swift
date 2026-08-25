@@ -260,6 +260,9 @@ struct SetRow: View {
     private var row: LoggedSet? { engine.session?.sets[ex.exerciseID]?[safe: setIndex] }
     private var target: SetTarget { ex.sets[setIndex] }
     private var done: Bool { row?.done ?? false }
+    /// Let go on purpose — shown, not hidden: a skipped set that looks merely
+    /// unticked would read as "forgot", and the session should tell the truth.
+    private var skipped: Bool { row?.skipped == true && !done }
 
     var body: some View {
         HStack(spacing: 7) {
@@ -280,12 +283,15 @@ struct SetRow: View {
                     engine.logCurrentSet(weight: Double(weight), reps: Int(reps), rir: Int(rir))
                 }
             } label: {
-                Image(systemName: "checkmark")
+                Image(systemName: skipped ? "arrow.forward.to.line" : "checkmark")
                     .font(.system(size: 15, weight: .heavy))
                     .frame(width: 46, height: 42)
-                    .background(done ? Theme.ok : Theme.card2,
+                    .background(done ? Theme.ok
+                                : skipped ? Color.orange.opacity(0.18)
+                                : Theme.card2,
                                 in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .foregroundStyle(done ? Color.black.opacity(0.85) : Theme.dimmer)
+                    .foregroundStyle(done ? Color.black.opacity(0.85)
+                                     : skipped ? Color.orange : Theme.dimmer)
             }
             .buttonStyle(.plain)
         }
