@@ -12,6 +12,7 @@ struct DayLiveActivity: Widget {
             lockScreen(context.state)
                 .activityBackgroundTint(Color(red: 0.05, green: 0.055, blue: 0.07))
                 .activitySystemActionForegroundColor(.white)
+                .widgetURL(deepLink(context.state))
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -54,6 +55,15 @@ struct DayLiveActivity: Widget {
                 Text(context.state.next?.ico ?? "✓").font(.system(size: 14))
             }
         }
+    }
+
+    /// A tap on the card lands inside the next task's own app — the row's
+    /// destination rides the activity state, carried through a diwan:// link.
+    private func deepLink(_ s: DayAttributes.ContentState) -> URL? {
+        guard let h = s.next?.hash,
+              let enc = h.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+        else { return URL(string: "diwan://open") }
+        return URL(string: "diwan://open?to=\(enc)")
     }
 
     @ViewBuilder private func lockScreen(_ s: DayAttributes.ContentState) -> some View {

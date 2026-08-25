@@ -367,6 +367,10 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
         } else {
             await MainActor.run {
                 WebShell.shared.pendingDeepLink = info["hash"] as? String ?? ""
+                /* Land the user ON the web surface — routing the webview while
+                   the Train tab stays fronted is a deep link into a hidden
+                   room. */
+                NotificationCenter.default.post(name: .init("diwan.showWeb"), object: nil)
                 WebShell.shared.deliverAll()
             }
         }

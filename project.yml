@@ -42,6 +42,9 @@ targets:
         NSSupportsLiveActivitiesFrequentUpdates: true
         NSHealthShareUsageDescription: Reads sleep, workouts and heart data from Apple Health so the day's training context comes from the watch instead of being typed twice. Read-only.
         NSHealthUpdateUsageDescription: This app never writes to Health.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.musaed.pushpull.deeplink
+            CFBundleURLSchemes: [diwan]
         NSMicrophoneUsageDescription: Charisma Gym's practice call listens through the microphone — a live voice conversation, scored as you speak. Audio goes only to the call; nothing is recorded to disk.
         UILaunchScreen:
           UIColorName: ""

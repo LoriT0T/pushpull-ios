@@ -17,11 +17,14 @@ public struct DayAttributes: ActivityAttributes {
         /// Whether the lock screen may offer a Done button. Tasks a checkbox
         /// would fake — a journal, a number, a field entry — carry false.
         public var tickable: Bool
+        /// The row's own destination, so a tap on the card lands inside the
+        /// task's app — not on a front page.
+        public var hash: String?
 
         public init(key: String, label: String, ico: String, app: String,
-                    at: Date?, tickable: Bool) {
+                    at: Date?, tickable: Bool, hash: String? = nil) {
             self.key = key; self.label = label; self.ico = ico
-            self.app = app; self.at = at; self.tickable = tickable
+            self.app = app; self.at = at; self.tickable = tickable; self.hash = hash
         }
     }
 

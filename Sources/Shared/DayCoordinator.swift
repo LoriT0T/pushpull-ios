@@ -49,7 +49,8 @@ public final class DayCoordinator {
 
     private func task(from r: QRow) -> DayAttributes.Task {
         DayAttributes.Task(key: r.key, label: r.label, ico: r.ico,
-                           app: Self.appName(r.app), at: r.at, tickable: r.tickable)
+                           app: Self.appName(r.app), at: r.at, tickable: r.tickable,
+                           hash: r.hash)
     }
 
     private func buildState(doneN: Int, total: Int) -> DayAttributes.ContentState {

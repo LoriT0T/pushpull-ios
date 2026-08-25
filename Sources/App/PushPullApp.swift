@@ -11,6 +11,19 @@ struct PushPullApp: App {
                 .environmentObject(engine)
                 .preferredColorScheme(.dark)
                 .tint(Theme.push)
+                .onOpenURL { url in
+                    /* diwan://open?to=<encoded destination> — the Day card's
+                       tap. The page's own inward routing does the rest. */
+                    guard url.scheme == "diwan" else { return }
+                    let to = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                        .queryItems?.first(where: { $0.name == "to" })?.value?
+                        .removingPercentEncoding ?? ""
+                    Task { @MainActor in
+                        WebShell.shared.pendingDeepLink = to
+                        NotificationCenter.default.post(name: .init("diwan.showWeb"), object: nil)
+                        WebShell.shared.deliverAll()
+                    }
+                }
         }
     }
 }
@@ -45,6 +58,9 @@ struct RootView: View {
         .background(Theme.bg.ignoresSafeArea())
         .onAppear { _ = NotificationRouter.shared
             UNUserNotificationCenter.current().delegate = NotificationRouter.shared }
+        .onReceive(NotificationCenter.default.publisher(for: .init("diwan.showWeb"))) { _ in
+            tab = "today"   // a deep link lands on the web surface, wherever we were
+        }
     }
 
     private var bar: some View {
