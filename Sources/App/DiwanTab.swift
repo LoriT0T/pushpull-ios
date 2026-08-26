@@ -277,7 +277,8 @@ final class WebShell: NSObject, ObservableObject, WKScriptMessageHandler,
                      at: (i["at"] as? String).flatMap { iso.date(from: $0) ?? isoPlain.date(from: $0) },
                      done: i["done"] as? Bool ?? false,
                      tickable: i["tickable"] as? Bool ?? false,
-                     hash: i["hash"] as? String)
+                     hash: i["hash"] as? String,
+                     brief: i["brief"] as? String ?? "")
             }
             let moments = ((body["moments"] as? [[String: Any]]) ?? []).compactMap { m -> Moment? in
                 guard let id = m["id"] as? String,

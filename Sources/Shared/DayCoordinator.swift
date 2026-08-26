@@ -16,6 +16,7 @@ public struct QRow {
     public let key: String; public let label: String; public let ico: String
     public let app: String; public let at: Date?; public let done: Bool
     public let tickable: Bool; public let hash: String?
+    public let brief: String
 }
 
 /// One activity per day, one batch of notifications per queue build, one
@@ -75,7 +76,8 @@ public final class DayCoordinator {
         if let i = rows.firstIndex(where: { $0.key == key }) {
             let r = rows[i]
             rows[i] = QRow(key: r.key, label: r.label, ico: r.ico, app: r.app,
-                           at: r.at, done: true, tickable: r.tickable, hash: r.hash)
+                           at: r.at, done: true, tickable: r.tickable, hash: r.hash,
+                           brief: r.brief)
         }
         for a in Activity<DayAttributes>.activities {
             let s = a.content.state
@@ -130,7 +132,7 @@ public final class DayCoordinator {
         }
         let now = Date()
         let due = rows.filter { !$0.done && $0.at != nil && $0.at! > now }.prefix(30)
-        let dueMoments = moments.filter { $0.at > now }.prefix(6)
+        let dueMoments = moments.filter { $0.at > now }.prefix(8)
         center.getPendingNotificationRequests { pending in
             let ours = pending.map(\.identifier).filter { $0.hasPrefix("diwan.") }
             center.removePendingNotificationRequests(withIdentifiers: ours)
@@ -151,7 +153,11 @@ public final class DayCoordinator {
             for r in due {
                 let c = UNMutableNotificationContent()
                 c.title = "\(r.ico) \(r.label)"
-                c.body = Self.appNames[r.app] ?? r.app
+                /* The push, not the publisher: a reminder whose body was just
+                   "Compound" read as the wrong app talking and said nothing.
+                   The task's own brief carries the reason; the app name only
+                   appears when there is nothing better to say. */
+                c.body = r.brief.isEmpty ? (Self.appNames[r.app] ?? r.app) : r.brief
                 c.sound = .default
                 c.categoryIdentifier = r.tickable ? "DIWAN_TASK" : ""
                 c.userInfo = ["key": r.key, "hash": r.hash ?? ""]
